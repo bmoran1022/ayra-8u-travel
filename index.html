@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AYRA 8U Travel | At-Home Training</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bebas+Neue&family=Caveat:wght@600&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Vintage Baseball Palette */
+            --cream-warm: #F5F0E6;
+            --cream-dark: #E8E0D0;
+            --paper-aged: #FDF8F0;
+            --tobacco: #6B4423;
+            --tobacco-light: #8B5A2B;
+            --navy-deep: #1A2744;
+            --navy-mid: #2A3A5A;
+            --cardinal: #C41E3A;
+            --cardinal-dark: #9E1830;
+            --gold-aged: #D4A84B;
+            --gold-bright: #E8C45A;
+            --chalk: #FEFDF8;
+            --ink: #1C1C1C;
+            --ink-soft: #3A3A3A;
+
+            /* Typography Scale */
+            --font-display: 'Alfa Slab One', serif;
+            --font-headline: 'Bebas Neue', sans-serif;
+            --font-accent: 'Caveat', cursive;
+            --font-body: 'Lexend', sans-serif;
+
+            /* Shadows */
+            --shadow-card: 0 4px 0 rgba(107, 68, 35, 0.15), 0 8px 24px rgba(0,0,0,0.1);
+            --shadow-card-hover: 0 6px 0 rgba(107, 68, 35, 0.2), 0 12px 32px rgba(0,0,0,0.15);
+            --shadow-emboss: inset 0 1px 0 rgba(255,255,255,0.3), inset 0 -1px 0 rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--navy-deep);
+            color: var(--ink);
+            line-height: 1.6;
+            font-weight: 400;
+            overflow-x: hidden;
+            min-width: 100%;
+        }
+
+        /* Paper Texture Overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.03;
+            z-index: 9999;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+
+        /* ==========================================
+           HEADER - Badge Style
+           ========================================== */
+        header {
+            background: var(--navy-deep);
+            padding: 1rem 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            width: 100%;
+        }
+
+        .header-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .logo-badge {
+            width: 56px;
+            height: 56px;
+            background: var(--cardinal);
+            border: 3px solid var(--gold-aged);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-emboss), 0 2px 8px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .logo-badge::before {
+            content: '';
+            position: absolute;
+            inset: 3px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+        }
+
+        .logo-badge span {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            color: var(--chalk);
+            text-shadow: 1px 1px 0 rgba(0,0,0,0.3);
+        }
+
+        .header-text {
+            text-align: left;
+        }
+
+        .header-text h1 {
+            font-family: var(--font-headline);
+            font-size: 1.8rem;
+            color: var(--chalk);
+            letter-spacing: 0.08em;
+            line-height: 1;
+        }
+
+        .header-text .tagline {
+            font-family: var(--font-accent);
+            font-size: 1.1rem;
+            color: var(--gold-aged);
+            margin-top: 0.1rem;
+        }
+
+        /* ==========================================
+           HERO - Editorial Style
+           ========================================== */
+        .hero {
+            background: linear-gradient(170deg, var(--navy-deep) 0%, var(--navy-mid) 100%);
+            padding: 3rem 1.5rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            max-width: none;
+            width: 100%;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 30% 20%, rgba(212, 168, 75, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse 60% 50% at 70% 80%, rgba(196, 30, 58, 0.06) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .hero-eyebrow {
+            font-family: var(--font-accent);
+            font-size: 1.4rem;
+            color: var(--gold-aged);
+            margin-bottom: 0.5rem;
+        }
+
+        .hero h2 {
+            font-family: var(--font-display);
+            font-size: 2.4rem;
+            color: var(--chalk);
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+        }
+
+        .hero h2 .accent {
+            color: var(--gold-bright);
+            display: block;
+            font-size: 3rem;
+            margin: 0.2rem 0;
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-body);
+            font-weight: 300;
+            color: rgba(255,255,255,0.8);
+            font-size: 1.05rem;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* ==========================================
+           SECTION STYLES
+           ========================================== */
+        section {
+            padding: 3rem 1.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Cream background wrapper for content sections */
+        #throwing,
+        #fielding {
+            background: var(--cream-warm);
+            max-width: none;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+        }
+
+        #throwing > *,
+        #fielding > * {
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--navy-deep);
+            padding: 0.6rem 1.25rem 0.6rem 0.75rem;
+            border-radius: 50px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .section-badge .number {
+            width: 32px;
+            height: 32px;
+            background: var(--cardinal);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 1rem;
+            color: var(--chalk);
+        }
+
+        .section-badge h3 {
+            font-family: var(--font-headline);
+            font-size: 1.4rem;
+            color: var(--chalk);
+            letter-spacing: 0.1em;
+        }
+
+        /* ==========================================
+           VINTAGE CARD STYLE
+           ========================================== */
+        .vintage-card {
+            background: var(--paper-aged);
+            border-radius: 12px;
+            padding: 1.75rem;
+            box-shadow: var(--shadow-card);
+            border: 1px solid rgba(107, 68, 35, 0.1);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .vintage-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        /* Stitching border effect */
+        .vintage-card::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            right: 8px;
+            bottom: 8px;
+            border: 2px dashed rgba(196, 30, 58, 0.2);
+            border-radius: 8px;
+            pointer-events: none;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--cream-dark);
+        }
+
+        .card-number {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--cardinal) 0%, var(--cardinal-dark) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            color: var(--chalk);
+            box-shadow: var(--shadow-emboss);
+            flex-shrink: 0;
+        }
+
+        .card-title {
+            font-family: var(--font-headline);
+            font-size: 1.5rem;
+            color: var(--navy-deep);
+            letter-spacing: 0.05em;
+        }
+
+        .card-desc {
+            font-size: 0.95rem;
+            color: var(--ink-soft);
+            line-height: 1.7;
+            margin-bottom: 1.25rem;
+        }
+
+        /* ==========================================
+           ILLUSTRATION CONTAINER
+           ========================================== */
+        .illustration-box {
+            background: linear-gradient(135deg, var(--cream-dark) 0%, var(--cream-warm) 100%);
+            border-radius: 10px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 160px;
+            border: 1px solid rgba(107, 68, 35, 0.08);
+        }
+
+        .illustration-box svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* ==========================================
+           CHECKLIST STYLE
+           ========================================== */
+        .checklist {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 0.85rem 0;
+            border-bottom: 1px solid var(--cream-dark);
+        }
+
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+
+        .check-badge {
+            width: 28px;
+            height: 28px;
+            background: var(--navy-deep);
+            color: var(--gold-aged);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-headline);
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .check-content strong {
+            font-family: var(--font-body);
+            font-weight: 600;
+            color: var(--navy-deep);
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        .check-content span {
+            font-size: 0.88rem;
+            color: var(--ink-soft);
+            line-height: 1.5;
+        }
+
+        /* ==========================================
+           DRILL CARDS
+           ========================================== */
+        .drills-label {
+            font-family: var(--font-accent);
+            font-size: 1.3rem;
+            color: var(--tobacco);
+            margin-bottom: 1rem;
+            padding-left: 0.5rem;
+        }
+
+        .drill-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .drill-card {
+            background: var(--chalk);
+            border-radius: 10px;
+            padding: 1rem 1.25rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            border: 1px solid var(--cream-dark);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            transition: all 0.2s ease;
+        }
+
+        .drill-card:hover {
+            border-color: var(--cardinal);
+            box-shadow: 0 4px 12px rgba(196, 30, 58, 0.1);
+        }
+
+        .drill-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--gold-aged) 0%, var(--gold-bright) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .drill-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: var(--navy-deep);
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .drill-info h5 {
+            font-family: var(--font-headline);
+            font-size: 1.1rem;
+            color: var(--navy-deep);
+            letter-spacing: 0.03em;
+            margin-bottom: 0.2rem;
+        }
+
+        .drill-info p {
+            font-size: 0.85rem;
+            color: var(--ink-soft);
+            line-height: 1.5;
+        }
+
+        /* ==========================================
+           VIDEO CARDS SECTION
+           ========================================== */
+        .video-section {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 2px dashed rgba(196, 30, 58, 0.15);
+        }
+
+        .video-label {
+            font-family: var(--font-accent);
+            font-size: 1.3rem;
+            color: var(--tobacco);
+            margin-bottom: 1rem;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        @media (min-width: 600px) {
+            .video-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .video-card {
+            background: var(--navy-deep);
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .video-card:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+        }
+
+        .video-thumb {
+            position: relative;
+            aspect-ratio: 9/16;
+            overflow: hidden;
+        }
+
+        .video-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .video-card:hover .video-thumb img {
+            transform: scale(1.05);
+        }
+
+        .video-play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            background: var(--cardinal);
+            border: 3px solid var(--chalk);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+            transition: all 0.2s ease;
+        }
+
+        .video-card:hover .video-play {
+            transform: translate(-50%, -50%) scale(1.1);
+            background: var(--cardinal-dark);
+        }
+
+        .video-play svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--chalk);
+            margin-left: 3px;
+        }
+
+        .video-title {
+            font-family: var(--font-headline);
+            font-size: 0.95rem;
+            color: var(--chalk);
+            text-align: center;
+            padding: 0.6rem;
+            letter-spacing: 0.05em;
+            background: var(--navy-deep);
+        }
+
+        /* ==========================================
+           HITTING SECTION - Premium
+           ========================================== */
+        .hitting-section {
+            background: linear-gradient(175deg, var(--navy-deep) 0%, var(--navy-mid) 100%);
+            max-width: none;
+            padding: 3rem 1.5rem 4rem;
+            position: relative;
+        }
+
+        .hitting-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse 70% 50% at 20% 20%, rgba(212, 168, 75, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse 50% 40% at 80% 80%, rgba(196, 30, 58, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hitting-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hitting-section .section-badge {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .hitting-section .vintage-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .hitting-section .vintage-card::before {
+            border-color: rgba(212, 168, 75, 0.15);
+        }
+
+        .hitting-section .card-header {
+            border-bottom-color: rgba(255,255,255,0.1);
+        }
+
+        .hitting-section .card-number {
+            background: linear-gradient(135deg, var(--gold-aged) 0%, var(--gold-bright) 100%);
+            color: var(--navy-deep);
+        }
+
+        .hitting-section .card-title {
+            color: var(--chalk);
+        }
+
+        .hitting-section .card-desc {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .hitting-section .illustration-box {
+            background: rgba(0,0,0,0.2);
+            border-color: rgba(255,255,255,0.05);
+        }
+
+        .hitting-section .drills-label,
+        .hitting-section .video-label {
+            color: var(--gold-aged);
+        }
+
+        .hitting-section .drill-card {
+            background: rgba(0,0,0,0.2);
+            border-color: rgba(255,255,255,0.05);
+        }
+
+        .hitting-section .drill-card:hover {
+            border-color: var(--gold-aged);
+        }
+
+        .hitting-section .drill-info h5 {
+            color: var(--chalk);
+        }
+
+        .hitting-section .drill-info p {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .hitting-section .video-section {
+            border-top-color: rgba(212, 168, 75, 0.2);
+        }
+
+        .instagram-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        @media (max-width: 900px) {
+            .instagram-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .instagram-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .instagram-embed-card {
+            background: var(--cream-warm);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px dashed var(--aged-gold);
+        }
+
+        .instagram-embed-card .instagram-media {
+            margin: 0 !important;
+            min-width: 100% !important;
+        }
+
+        .instagram-title {
+            display: block;
+            background: var(--navy-deep);
+            color: var(--aged-gold);
+            font-family: var(--font-display);
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            padding: 0.6rem 1rem;
+            text-align: center;
+        }
+
+        /* YouTube Embeds */
+        .youtube-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1rem;
+            align-items: start;
+        }
+
+        @media (max-width: 700px) {
+            .youtube-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .youtube-embed-card {
+            background: var(--navy-deep);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px dashed var(--aged-gold);
+            aspect-ratio: 16 / 9;
+        }
+
+        .youtube-embed-card.youtube-short {
+            aspect-ratio: 9 / 16;
+            max-height: 400px;
+        }
+
+        .youtube-embed-card iframe {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* ==========================================
+           SECTION DIVIDER
+           ========================================== */
+        .section-divider {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-divider .line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--cream-dark), transparent);
+        }
+
+        /* ==========================================
+           FOOTER
+           ========================================== */
+        footer {
+            background: var(--navy-deep);
+            padding: 3rem 1.5rem;
+            text-align: center;
+        }
+
+        footer p {
+            font-family: var(--font-body);
+            color: rgba(255,255,255,0.6);
+            font-size: 0.95rem;
+            margin-bottom: 0.75rem;
+        }
+
+        footer .cta {
+            font-family: var(--font-headline);
+            font-size: 1.5rem;
+            color: var(--gold-aged);
+            letter-spacing: 0.08em;
+        }
+
+        footer .season-badge {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 0.5rem 1.25rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 50px;
+            font-family: var(--font-accent);
+            font-size: 1rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* ==========================================
+           VIDEO MODAL
+           ========================================== */
+        .video-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(26, 39, 68, 0.95);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            backdrop-filter: blur(8px);
+        }
+
+        .video-modal.active {
+            display: flex;
+        }
+
+        .video-modal-content {
+            position: relative;
+            max-width: 100%;
+            max-height: 90vh;
+        }
+
+        .video-modal video {
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: 12px;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+        }
+
+        .video-modal-close {
+            position: absolute;
+            top: -48px;
+            right: 0;
+            background: var(--cardinal);
+            border: 2px solid var(--chalk);
+            color: var(--chalk);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.4rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transition: all 0.2s ease;
+        }
+
+        .video-modal-close:hover {
+            background: var(--cardinal-dark);
+            transform: scale(1.1);
+        }
+
+        .video-modal-title {
+            color: var(--chalk);
+            font-family: var(--font-headline);
+            font-size: 1.4rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            letter-spacing: 0.1em;
+        }
+
+        /* ==========================================
+           ANIMATIONS
+           ========================================== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes dealCard {
+            from {
+                opacity: 0;
+                transform: translateY(-30px) rotate(-3deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) rotate(0);
+            }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.6s ease-out both;
+        }
+
+        .vintage-card {
+            animation: dealCard 0.5s ease-out both;
+        }
+
+        .vintage-card:nth-child(1) { animation-delay: 0.1s; }
+        .vintage-card:nth-child(2) { animation-delay: 0.2s; }
+        .vintage-card:nth-child(3) { animation-delay: 0.3s; }
+
+        /* SVG Animations */
+        @keyframes pulseGlow {
+            0%, 100% { filter: drop-shadow(0 0 4px rgba(212, 168, 75, 0.3)); }
+            50% { filter: drop-shadow(0 0 12px rgba(212, 168, 75, 0.6)); }
+        }
+
+        @keyframes drawLine {
+            from { stroke-dashoffset: 100; }
+            to { stroke-dashoffset: 0; }
+        }
+
+        /* ==========================================
+           RESPONSIVE
+           ========================================== */
+        @media (min-width: 768px) {
+            .hero {
+                padding: 4rem 2rem 5rem;
+            }
+
+            .hero h2 {
+                font-size: 3rem;
+            }
+
+            .hero h2 .accent {
+                font-size: 4rem;
+            }
+
+            section {
+                padding: 4rem 2rem;
+            }
+
+            .vintage-card {
+                padding: 2rem;
+            }
+
+            .drill-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .header-text h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .drill-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo-badge">
+                <span>8U</span>
+            </div>
+            <div class="header-text">
+                <h1>AYRA TRAVEL BASEBALL</h1>
+                <span class="tagline">At-Home Training Guide</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-eyebrow">Focus on the fundamentals</span>
+            <h2>
+                Master
+                <span class="accent">4 Fundamentals</span>
+                Your Player Needs
+            </h2>
+            <p class="hero-subtitle">Practice 10 minutes, 3 times per week. That's all it takes to build a solid foundation.</p>
+        </div>
+    </section>
+
+    <!-- WHAT PRACTICE LOOKS LIKE SECTION -->
+    <section id="practice-overview" style="background: var(--cream-warm); max-width: none; padding: 3rem 1.5rem;">
+        <div style="max-width: 900px; margin: 0 auto;">
+            <div class="section-badge" style="background: var(--cardinal); border: 2px solid var(--gold-aged);">
+                <span class="number" style="background: var(--gold-aged); color: var(--navy-deep);">!</span>
+                <h3 style="color: var(--chalk);">WHAT PRACTICE LOOKS LIKE</h3>
+            </div>
+
+            <div class="vintage-card">
+                <div class="card-header">
+                    <div class="card-number" style="background: var(--navy-deep);">60</div>
+                    <h4 class="card-title">1-HOUR INDOOR FORMAT</h4>
+                </div>
+                <p class="card-desc">Every practice follows the same structure so kids know what to expect and can get into a rhythm.</p>
+
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.5rem 0;">
+                    <div style="background: var(--cream-dark); border-radius: 8px; padding: 1rem; text-align: center;">
+                        <div style="font-family: var(--font-headline); font-size: 1.4rem; color: var(--cardinal);">0:00 - 0:10</div>
+                        <div style="font-family: var(--font-body); font-weight: 600; color: var(--navy-deep); margin-top: 0.25rem;">Warm-Up</div>
+                        <div style="font-size: 0.8rem; color: var(--ink-soft);">Dynamic stretches + throwing</div>
+                    </div>
+                    <div style="background: var(--cream-dark); border-radius: 8px; padding: 1rem; text-align: center;">
+                        <div style="font-family: var(--font-headline); font-size: 1.4rem; color: var(--cardinal);">0:10 - 0:46</div>
+                        <div style="font-family: var(--font-body); font-weight: 600; color: var(--navy-deep); margin-top: 0.25rem;">3 Stations</div>
+                        <div style="font-size: 0.8rem; color: var(--ink-soft);">12 min each, rotate</div>
+                    </div>
+                    <div style="background: var(--cream-dark); border-radius: 8px; padding: 1rem; text-align: center;">
+                        <div style="font-family: var(--font-headline); font-size: 1.4rem; color: var(--cardinal);">0:46 - 1:00</div>
+                        <div style="font-family: var(--font-body); font-weight: 600; color: var(--navy-deep); margin-top: 0.25rem;">Team Game</div>
+                        <div style="font-size: 0.8rem; color: var(--ink-soft);">Fun competition</div>
+                    </div>
+                </div>
+
+                <div style="background: rgba(26, 39, 68, 0.05); border-radius: 8px; padding: 1rem; margin-top: 1rem;">
+                    <div style="font-family: var(--font-headline); color: var(--navy-deep); letter-spacing: 0.05em; margin-bottom: 0.5rem;">THE 3 STATIONS</div>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <span style="background: var(--cardinal); color: white; padding: 0.4rem 0.8rem; border-radius: 4px; font-size: 0.85rem; font-weight: 500;">BP / Front Toss</span>
+                        <span style="background: var(--cardinal); color: white; padding: 0.4rem 0.8rem; border-radius: 4px; font-size: 0.85rem; font-weight: 500;">Tee Work</span>
+                        <span style="background: var(--cardinal); color: white; padding: 0.4rem 0.8rem; border-radius: 4px; font-size: 0.85rem; font-weight: 500;">Fielding</span>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--ink-soft); margin-top: 0.75rem;">Every player rotates through all 3 stations every practice.</p>
+                </div>
+            </div>
+
+            <!-- Warm-Up Routine -->
+            <div class="vintage-card">
+                <div class="card-header">
+                    <div class="card-number" style="background: linear-gradient(135deg, var(--gold-aged), var(--gold-bright)); color: var(--navy-deep);">W</div>
+                    <h4 class="card-title">WARM-UP ROUTINE</h4>
+                </div>
+                <p class="card-desc">Do this before any practice or game at home. Takes 5-10 minutes.</p>
+
+                <div style="display: grid; gap: 0.75rem; margin-top: 1rem;">
+                    <div style="display: flex; align-items: center; gap: 1rem; padding: 0.75rem; background: var(--chalk); border-radius: 6px; border-left: 4px solid var(--cardinal);">
+                        <span style="font-family: var(--font-headline); color: var(--cardinal); font-size: 1.1rem; width: 24px;">1</span>
+                        <div>
+                            <strong style="color: var(--navy-deep);">High Knees</strong>
+                            <span style="color: var(--ink-soft); font-size: 0.85rem;"> — Down & back</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 1rem; padding: 0.75rem; background: var(--chalk); border-radius: 6px; border-left: 4px solid var(--cardinal);">
+                        <span style="font-family: var(--font-headline); color: var(--cardinal); font-size: 1.1rem; width: 24px;">2</span>
+                        <div>
+                            <strong style="color: var(--navy-deep);">Butt Kicks</strong>
+                            <span style="color: var(--ink-soft); font-size: 0.85rem;"> — Down & back</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 1rem; padding: 0.75rem; background: var(--chalk); border-radius: 6px; border-left: 4px solid var(--cardinal);">
+                        <span style="font-family: var(--font-headline); color: var(--cardinal); font-size: 1.1rem; width: 24px;">3</span>
+                        <div>
+                            <strong style="color: var(--navy-deep);">Shuffle Steps</strong>
+                            <span style="color: var(--ink-soft); font-size: 0.85rem;"> — Both directions</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 1rem; padding: 0.75rem; background: var(--chalk); border-radius: 6px; border-left: 4px solid var(--gold-aged);">
+                        <span style="font-family: var(--font-headline); color: var(--gold-aged); font-size: 1.1rem; width: 24px;">4</span>
+                        <div>
+                            <strong style="color: var(--navy-deep);">Arm Circles</strong>
+                            <span style="color: var(--ink-soft); font-size: 0.85rem;"> — Arms out, rotate shoulders</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 1rem; padding: 0.75rem; background: var(--chalk); border-radius: 6px; border-left: 4px solid var(--gold-aged);">
+                        <span style="font-family: var(--font-headline); color: var(--gold-aged); font-size: 1.1rem; width: 24px;">5</span>
+                        <div>
+                            <strong style="color: var(--navy-deep);">Tricep Stretch</strong>
+                            <span style="color: var(--ink-soft); font-size: 0.85rem;"> — Both arms, 10 sec each</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 1rem; padding: 0.75rem; background: var(--chalk); border-radius: 6px; border-left: 4px solid var(--navy-deep);">
+                        <span style="font-family: var(--font-headline); color: var(--navy-deep); font-size: 1.1rem; width: 24px;">6</span>
+                        <div>
+                            <strong style="color: var(--navy-deep);">Wrist Flicks</strong>
+                            <span style="color: var(--ink-soft); font-size: 0.85rem;"> — Partner, 10 ft apart</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 1rem; padding: 0.75rem; background: var(--chalk); border-radius: 6px; border-left: 4px solid var(--navy-deep);">
+                        <span style="font-family: var(--font-headline); color: var(--navy-deep); font-size: 1.1rem; width: 24px;">7</span>
+                        <div>
+                            <strong style="color: var(--navy-deep);">Throwing from Knees</strong>
+                            <span style="color: var(--ink-soft); font-size: 0.85rem;"> — 15-20 ft, focus on form</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"><div class="line"></div></div>
+
+    <!-- HITTING SECTION -->
+    <section class="hitting-section">
+        <div class="hitting-inner">
+            <div class="section-badge">
+                <span class="number">1</span>
+                <h3>HITTING</h3>
+            </div>
+
+            <!-- Fundamentals 1 & 2: Stance and Load -->
+            <div class="vintage-card">
+                <div class="card-header">
+                    <div class="card-number">1-2</div>
+                    <h4 class="card-title">STANCE & LOAD</h4>
+                </div>
+                <p class="card-desc">Start with a wide stance, then load by sinking your butt and turning shoulders back. No stride needed at this age.</p>
+
+                <!-- Side-by-side photos -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+                    <div style="text-align: center;">
+                        <div style="background: rgba(0,0,0,0.3); border-radius: 10px; overflow: hidden; border: 2px solid var(--gold-aged);">
+                            <img src="stance.jpg" alt="Proper batting stance" style="width: 100%; height: auto; display: block;">
+                        </div>
+                        <div style="margin-top: 0.75rem;">
+                            <span style="font-family: var(--font-headline); font-size: 1.2rem; color: var(--gold-aged); letter-spacing: 0.05em;">STANCE</span>
+                            <p style="font-size: 0.8rem; color: rgba(255,255,255,0.7); margin-top: 0.25rem;">Feet wide, knees bent, weight on balls of feet</p>
+                        </div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="background: rgba(0,0,0,0.3); border-radius: 10px; overflow: hidden; border: 2px solid var(--gold-aged);">
+                            <img src="load.jpg" alt="Proper load position" style="width: 100%; height: auto; display: block;">
+                        </div>
+                        <div style="margin-top: 0.75rem;">
+                            <span style="font-family: var(--font-headline); font-size: 1.2rem; color: var(--gold-aged); letter-spacing: 0.05em;">LOAD</span>
+                            <p style="font-size: 0.8rem; color: rgba(255,255,255,0.7); margin-top: 0.25rem;">Sink butt down, turn shoulders back</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fundamental 3: Hit Inside the Ball -->
+            <div class="vintage-card">
+                <div class="card-header">
+                    <div class="card-number">3</div>
+                    <h4 class="card-title">HIT INSIDE THE BALL</h4>
+                </div>
+                <p class="card-desc">Hands stay inside — drive the ball to the opposite field, not pulling everything.</p>
+                <div class="illustration-box">
+                    <svg width="260" height="130" viewBox="0 0 260 130">
+                        <polygon points="130,115 115,100 115,85 145,85 145,100" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+                        <circle cx="130" cy="65" r="7" fill="#D4A84B"/>
+                        <text x="130" y="55" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="7" font-family="Lexend">ball</text>
+                        <path d="M90 95 Q110 80, 130 65 Q150 50, 190 30" stroke="#D4A84B" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        <text x="195" y="25" fill="#D4A84B" font-size="8" font-family="Bebas Neue" letter-spacing="0.05em">RIGHT FIELD</text>
+                        <text x="195" y="35" fill="rgba(255,255,255,0.5)" font-size="7" font-family="Lexend">good</text>
+                        <path d="M90 95 Q140 85, 130 65 Q120 45, 70 30" stroke="rgba(196, 30, 58, 0.5)" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="4,4"/>
+                        <text x="45" y="25" fill="rgba(196, 30, 58, 0.6)" font-size="7" font-family="Lexend">casting</text>
+                        <circle cx="90" cy="100" r="5" fill="rgba(255,255,255,0.3)"/>
+                        <text x="90" y="115" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="7" font-family="Lexend">batter</text>
+                        <text x="105" y="90" fill="white" font-size="7" font-family="Lexend">hands</text>
+                        <text x="105" y="98" fill="white" font-size="7" font-family="Lexend">inside</text>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Fundamental 4: Swing Hard -->
+            <div class="vintage-card">
+                <div class="card-header">
+                    <div class="card-number">4</div>
+                    <h4 class="card-title">SWING HARD</h4>
+                </div>
+                <p class="card-desc">Once your mechanics are solid, swing with intent. Don't be passive — attack the ball!</p>
+                <div class="illustration-box">
+                    <svg width="260" height="130" viewBox="0 0 260 130">
+                        <!-- Impact burst -->
+                        <g transform="translate(130, 65)">
+                            <circle r="12" fill="#D4A84B" opacity="0.3"/>
+                            <circle r="8" fill="#D4A84B" opacity="0.5"/>
+                            <circle r="4" fill="#D4A84B"/>
+                            <!-- Burst lines -->
+                            <line x1="15" y1="0" x2="30" y2="0" stroke="#D4A84B" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="12" y1="10" x2="24" y2="20" stroke="#D4A84B" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="12" y1="-10" x2="24" y2="-20" stroke="#D4A84B" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="-12" y1="10" x2="-24" y2="20" stroke="#D4A84B" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="-12" y1="-10" x2="-24" y2="-20" stroke="#D4A84B" stroke-width="2" stroke-linecap="round"/>
+                        </g>
+                        <!-- Bat -->
+                        <line x1="70" y1="100" x2="130" y2="65" stroke="white" stroke-width="6" stroke-linecap="round"/>
+                        <!-- Speed lines -->
+                        <path d="M50 90 L70 80" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M55 100 L75 90" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M60 110 L80 100" stroke="rgba(255,255,255,0.2)" stroke-width="2" stroke-linecap="round"/>
+                        <!-- Text -->
+                        <text x="130" y="115" text-anchor="middle" fill="#D4A84B" font-size="10" font-family="Bebas Neue" letter-spacing="0.1em">ATTACK THE BALL!</text>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Drills -->
+            <div class="drills-label">At-Home Drills (Same as Practice)</div>
+            <div class="drill-grid">
+                <div class="drill-card">
+                    <div class="drill-icon">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="3"/><path d="M12 9v6"/><path d="M8 21h8"/><path d="M10 15l-2 6M14 15l2 6"/></svg>
+                    </div>
+                    <div class="drill-info">
+                        <h5>DRY SWINGS</h5>
+                        <p>No ball needed. Practice stance + load. 10 perfect reps.</p>
+                    </div>
+                </div>
+                <div class="drill-card">
+                    <div class="drill-icon">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="18" r="4"/><line x1="12" y1="14" x2="12" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/></svg>
+                    </div>
+                    <div class="drill-info">
+                        <h5>BASIC TEE WORK</h5>
+                        <p>Standard tee, focus on the 4 fundamentals. Quality over quantity.</p>
+                    </div>
+                </div>
+                <div class="drill-card">
+                    <div class="drill-icon">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" stroke-dasharray="4,2"/><circle cx="12" cy="12" r="2"/><path d="M12 6v2M12 16v2"/></svg>
+                    </div>
+                    <div class="drill-info">
+                        <h5>STOP ON CONTACT</h5>
+                        <p>Freeze at contact point. Check: hands inside? Back elbow down?</p>
+                    </div>
+                </div>
+                <div class="drill-card">
+                    <div class="drill-icon">
+                        <svg viewBox="0 0 24 24"><path d="M6 18 L18 6" stroke-width="2"/><circle cx="18" cy="6" r="3"/><text x="20" y="18" font-size="8" fill="currentColor">RF</text></svg>
+                    </div>
+                    <div class="drill-info">
+                        <h5>INSIDE-OUT TEE</h5>
+                        <p>Tee in middle of plate — try to hit to right field (lefty: left field).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Section -->
+            <div class="video-section">
+                <div class="video-label">Video Demos</div>
+                <div class="instagram-grid">
+                    <div class="instagram-embed-card">
+                        <span class="instagram-title">STOP ON CONTACT DRILL</span>
+                        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DHL_z4sP0UO/" data-instgrm-version="14" style="background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 0; max-width:100%; min-width:280px; padding:0; width:100%;"></blockquote>
+                    </div>
+                    <div class="instagram-embed-card">
+                        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DN8uqBvgdYa/" data-instgrm-version="14" style="background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 0; max-width:100%; min-width:280px; padding:0; width:100%;"></blockquote>
+                    </div>
+                    <div class="instagram-embed-card">
+                        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DMSyin5xLvQ/" data-instgrm-version="14" style="background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 0; max-width:100%; min-width:280px; padding:0; width:100%;"></blockquote>
+                    </div>
+                    <div class="instagram-embed-card">
+                        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DK-P296JAOu/" data-instgrm-version="14" style="background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 0; max-width:100%; min-width:280px; padding:0; width:100%;"></blockquote>
+                    </div>
+                    <div class="instagram-embed-card">
+                        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DHq-5NaS6ET/" data-instgrm-version="14" style="background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 0; max-width:100%; min-width:280px; padding:0; width:100%;"></blockquote>
+                    </div>
+                    <div class="instagram-embed-card">
+                        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DC4XarOv8be/" data-instgrm-version="14" style="background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 0; max-width:100%; min-width:280px; padding:0; width:100%;"></blockquote>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"><div class="line"></div></div>
+
+    <!-- THROWING SECTION -->
+    <section id="throwing">
+        <div class="section-badge">
+            <span class="number">2</span>
+            <h3>THROWING</h3>
+        </div>
+
+        <div class="vintage-card">
+            <!-- Step 1 with Image -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; align-items: center;">
+                <div>
+                    <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+                        <span class="check-badge">1</span>
+                        <strong style="font-family: var(--font-body); font-weight: 600; color: var(--navy-deep);">Stretch Both Arms</strong>
+                    </div>
+                    <p style="font-size: 0.95rem; color: var(--ink-soft); line-height: 1.6; margin-left: 2.5rem;">First throwing move: spread both arms out wide like a bird. Creates power and momentum.</p>
+                </div>
+                <div style="background: var(--cream-dark); border-radius: 10px; overflow: hidden; border: 2px solid var(--gold-aged);">
+                    <img src="throw stretch arms.jpg" alt="Stretch both arms like a bird" style="width: 100%; height: auto; display: block;">
+                </div>
+            </div>
+
+            <ul class="checklist">
+                <li>
+                    <span class="check-badge">2</span>
+                    <div class="check-content">
+                        <strong>Flick Your Wrist</strong>
+                        <span>Start close (10ft), elbow at 90°, snap your wrist to finish. Builds arm speed.</span>
+                    </div>
+                </li>
+                <li>
+                    <span class="check-badge">3</span>
+                    <div class="check-content">
+                        <strong>Lead Arm Pulls</strong>
+                        <span>Your front arm pulls back hard to create power. Throwing arm follows through.</span>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="drills-label">At-Home Drills</div>
+            <div class="drill-grid">
+                <div class="drill-card">
+                    <div class="drill-icon">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 5v2M12 17v2M5 12h2M17 12h2"/></svg>
+                    </div>
+                    <div class="drill-info">
+                        <h5>WRIST FLICKS</h5>
+                        <p>Partners 10ft apart, elbow at 90°, flick with wrist only.</p>
+                    </div>
+                </div>
+                <div class="drill-card">
+                    <div class="drill-icon">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="3"/><path d="M12 9v6"/><path d="M8 21h8"/><path d="M10 15l-2 6M14 15l2 6"/></svg>
+                    </div>
+                    <div class="drill-info">
+                        <h5>ONE-KNEE THROWS</h5>
+                        <p>Throwing-side knee down, isolates upper body rotation.</p>
+                    </div>
+                </div>
+                <div class="drill-card">
+                    <div class="drill-icon">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/></svg>
+                    </div>
+                    <div class="drill-info">
+                        <h5>TARGET CATCH</h5>
+                        <p>Aim for partner's chest. Count chest-catches out of 10.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Section -->
+            <div class="video-section">
+                <div class="video-label">Video Demos</div>
+                <div class="youtube-grid">
+                    <div class="youtube-embed-card">
+                        <iframe src="https://www.youtube.com/embed/77r6mWAUecA" title="Throwing Drill" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="youtube-embed-card youtube-short">
+                        <iframe src="https://www.youtube.com/embed/ba74oS-xSzY" title="Throwing Short" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"><div class="line"></div></div>
+
+    <!-- FIELDING SECTION -->
+    <section id="fielding">
+        <div class="section-badge">
+            <span class="number">3</span>
+            <h3>FIELDING</h3>
+        </div>
+
+        <div class="vintage-card">
+            <ul class="checklist">
+                <li>
+                    <span class="check-badge">1</span>
+                    <div class="check-content">
+                        <strong>Butt Down, Glove Out</strong>
+                        <span>Athletic position. Butt low, glove out front on the ground. Every pitch.</span>
+                    </div>
+                </li>
+                <li>
+                    <span class="check-badge">2</span>
+                    <div class="check-content">
+                        <strong>Field Through the Ball</strong>
+                        <span>Don't stop on it — play through. Your momentum carries you toward your target.</span>
+                    </div>
+                </li>
+                <li>
+                    <span class="check-badge">3</span>
+                    <div class="check-content">
+                        <strong>Shuffle & Throw</strong>
+                        <span>Field, shuffle your feet toward target, then throw. Good footwork = accurate throws.</span>
+                    </div>
+                </li>
+                <li>
+                    <span class="check-badge">4</span>
+                    <div class="check-content">
+                        <strong>Charge It!</strong>
+                        <span>Be aggressive — charge the ball, don't wait for it to come to you.</span>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="drills-label">At-Home Drills (Same as Practice)</div>
+            <div class="drill-grid">
+                <div class="drill-card">
+                    <div class="drill-icon">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M12 11v5"/><path d="M8 20h8"/><circle cx="12" cy="18" r="2" fill="rgba(212,168,75,0.5)"/></svg>
+                    </div>
+                    <div class="drill-info">
+                        <h5>SELF-SHORT HOPS</h5>
+                        <p>Toss ball in front of yourself, field the hop. Builds soft hands.</p>
+                    </div>
+                </div>
+                <div class="drill-card">
+                    <div class="drill-icon">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="18" r="4"/><path d="M4 10c4 2 8 2 16 0"/><path d="M12 14v-4"/></svg>
+                    </div>
+                    <div class="drill-info">
+                        <h5>ROLLED GROUNDERS</h5>
+                        <p>Parent rolls grounders from 15-20ft. Get low, field clean, throw back.</p>
+                    </div>
+                </div>
+                <div class="drill-card">
+                    <div class="drill-icon">
+                        <svg viewBox="0 0 24 24"><path d="M6 16h4M10 16l4-8h4"/><circle cx="6" cy="16" r="2"/><circle cx="18" cy="8" r="2"/></svg>
+                    </div>
+                    <div class="drill-info">
+                        <h5>FOOTWORK DRILL</h5>
+                        <p>Field, shuffle toward target, throw. Practice the whole sequence.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Section -->
+            <div class="video-section">
+                <div class="video-label">Video Demos</div>
+                <div class="video-grid">
+                    <div class="video-card" onclick="openVideo('videos/drill-1.mp4', 'Drill 1')">
+                        <div class="video-thumb">
+                            <img src="thumbnails/drill-1.jpg" alt="Drill 1">
+                            <div class="video-play">
+                                <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+                            </div>
+                        </div>
+                        <span class="video-title">DRILL 1</span>
+                    </div>
+                    <div class="video-card" onclick="openVideo('videos/drill-2.mp4', 'Drill 2')">
+                        <div class="video-thumb">
+                            <img src="thumbnails/drill-2.jpg" alt="Drill 2">
+                            <div class="video-play">
+                                <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+                            </div>
+                        </div>
+                        <span class="video-title">DRILL 2</span>
+                    </div>
+                    <div class="video-card" onclick="openVideo('videos/drill-3.mp4', 'Drill 3')">
+                        <div class="video-thumb">
+                            <img src="thumbnails/drill-3.jpg" alt="Drill 3">
+                            <div class="video-play">
+                                <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+                            </div>
+                        </div>
+                        <span class="video-title">DRILL 3</span>
+                    </div>
+                    <div class="video-card" onclick="openVideo('videos/drill-4.mp4', 'Drill 4')">
+                        <div class="video-thumb">
+                            <img src="thumbnails/drill-4.jpg" alt="Drill 4">
+                            <div class="video-play">
+                                <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+                            </div>
+                        </div>
+                        <span class="video-title">DRILL 4</span>
+                    </div>
+                    <div class="video-card" onclick="openVideo('videos/drill-5.mp4', 'Drill 5')">
+                        <div class="video-thumb">
+                            <img src="thumbnails/drill-5.jpg" alt="Drill 5">
+                            <div class="video-play">
+                                <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+                            </div>
+                        </div>
+                        <span class="video-title">DRILL 5</span>
+                    </div>
+                    <div class="video-card" onclick="openVideo('videos/drill-6.mp4', 'Drill 6')">
+                        <div class="video-thumb">
+                            <img src="thumbnails/drill-6.jpg" alt="Drill 6">
+                            <div class="video-play">
+                                <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+                            </div>
+                        </div>
+                        <span class="video-title">DRILL 6</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW PARENTS CAN HELP SECTION -->
+    <section id="parent-tips" style="background: linear-gradient(175deg, var(--navy-deep) 0%, var(--navy-mid) 100%); max-width: none; padding: 3rem 1.5rem;">
+        <div style="max-width: 900px; margin: 0 auto;">
+            <div class="section-badge" style="background: var(--gold-aged); border: none;">
+                <span class="number" style="background: var(--navy-deep); color: var(--gold-aged);">+</span>
+                <h3 style="color: var(--navy-deep);">HOW PARENTS CAN HELP</h3>
+            </div>
+
+            <div style="display: grid; gap: 1.5rem; margin-top: 1rem;">
+                <!-- Tip 1 -->
+                <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 1.5rem;">
+                    <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                        <div style="background: var(--gold-aged); color: var(--navy-deep); width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); flex-shrink: 0;">10</div>
+                        <div>
+                            <h4 style="font-family: var(--font-headline); color: var(--chalk); letter-spacing: 0.05em; margin-bottom: 0.25rem;">PRACTICE 10 MINUTES, 3X PER WEEK</h4>
+                            <p style="color: rgba(255,255,255,0.7); font-size: 0.9rem; line-height: 1.5;">Short, focused sessions beat long inconsistent ones. Pick one skill per session.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tip 2 -->
+                <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 1.5rem;">
+                    <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                        <div style="background: var(--cardinal); color: var(--chalk); width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); flex-shrink: 0; font-size: 1.2rem;">!</div>
+                        <div>
+                            <h4 style="font-family: var(--font-headline); color: var(--chalk); letter-spacing: 0.05em; margin-bottom: 0.25rem;">USE THE SAME CUES WE USE AT PRACTICE</h4>
+                            <p style="color: rgba(255,255,255,0.7); font-size: 0.9rem; line-height: 1.5; margin-bottom: 0.75rem;">Consistency helps kids learn faster. Here's exactly what to say:</p>
+                            <div style="display: grid; gap: 0.5rem;">
+                                <div style="background: rgba(0,0,0,0.2); padding: 0.5rem 0.75rem; border-radius: 4px; font-size: 0.85rem;">
+                                    <span style="color: var(--gold-aged); font-weight: 600;">Hitting:</span>
+                                    <span style="color: rgba(255,255,255,0.8);"> Wide stance, Sink & turn, Stay inside, Swing HARD</span>
+                                </div>
+                                <div style="background: rgba(0,0,0,0.2); padding: 0.5rem 0.75rem; border-radius: 4px; font-size: 0.85rem;">
+                                    <span style="color: var(--gold-aged); font-weight: 600;">Throwing:</span>
+                                    <span style="color: rgba(255,255,255,0.8);"> Stretch both arms, Flick wrist, Spread like bird, Lead arm pulls</span>
+                                </div>
+                                <div style="background: rgba(0,0,0,0.2); padding: 0.5rem 0.75rem; border-radius: 4px; font-size: 0.85rem;">
+                                    <span style="color: var(--gold-aged); font-weight: 600;">Fielding:</span>
+                                    <span style="color: rgba(255,255,255,0.8);"> Butt down glove out, Field through, Shuffle & throw, Charge it!</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tip 3 -->
+                <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 1.5rem;">
+                    <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                        <div style="background: var(--gold-aged); color: var(--navy-deep); width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>
+                        </div>
+                        <div>
+                            <h4 style="font-family: var(--font-headline); color: var(--chalk); letter-spacing: 0.05em; margin-bottom: 0.25rem;">END ON A GOOD REP</h4>
+                            <p style="color: rgba(255,255,255,0.7); font-size: 0.9rem; line-height: 1.5;">Always finish practice on a successful swing, catch, or throw. Keeps it fun and builds confidence.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Questions about your player?</p>
+        <span class="cta">MESSAGE COACH BRIAN ON GAMECHANGER</span>
+        <div class="season-badge">AYRA 8U Travel ~ 2025 Season</div>
+    </footer>
+
+    <!-- Video Modal -->
+    <div id="videoModal" class="video-modal" onclick="closeVideo(event)">
+        <div class="video-modal-content" onclick="event.stopPropagation()">
+            <button class="video-modal-close" onclick="closeVideo(event)">&times;</button>
+            <div class="video-modal-title" id="videoTitle"></div>
+            <video id="videoPlayer" controls playsinline>
+                <source id="videoSource" src="" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+
+    <script>
+        function openVideo(src, title) {
+            const modal = document.getElementById('videoModal');
+            const video = document.getElementById('videoPlayer');
+            const source = document.getElementById('videoSource');
+            const titleEl = document.getElementById('videoTitle');
+
+            source.src = src;
+            titleEl.textContent = title;
+            video.load();
+            modal.classList.add('active');
+            video.play();
+        }
+
+        function closeVideo(event) {
+            const modal = document.getElementById('videoModal');
+            const video = document.getElementById('videoPlayer');
+
+            video.pause();
+            modal.classList.remove('active');
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeVideo();
+            }
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.vintage-card, .drill-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(el);
+        });
+    </script>
+
+    <!-- Instagram Embed Script -->
+    <script async src="//www.instagram.com/embed.js"></script>
+
+</body>
+</html>
